@@ -1,0 +1,106 @@
+magic
+tech sky130A
+magscale 1 2
+timestamp 1795866705
+<< nwell >>
+rect -156 364 186 1002
+<< nmos >>
+rect 0 0 30 200
+<< pmos >>
+rect 0 400 30 800
+<< ndiff >>
+rect -120 188 0 200
+rect -120 12 -84 188
+rect -50 12 0 188
+rect -120 0 0 12
+rect 30 188 150 200
+rect 30 12 80 188
+rect 114 12 150 188
+rect 30 0 150 12
+<< pdiff >>
+rect -120 788 0 800
+rect -120 412 -84 788
+rect -50 412 0 788
+rect -120 400 0 412
+rect 30 788 150 800
+rect 30 412 80 788
+rect 114 412 150 788
+rect 30 400 150 412
+<< ndiffc >>
+rect -84 12 -50 188
+rect 80 12 114 188
+<< pdiffc >>
+rect -84 412 -50 788
+rect 80 412 114 788
+<< psubdiff >>
+rect -120 -113 150 -94
+rect -120 -147 -90 -113
+rect 120 -147 150 -113
+rect -120 -166 150 -147
+<< nsubdiff >>
+rect -120 947 150 966
+rect -120 913 -90 947
+rect 120 913 150 947
+rect -120 894 150 913
+<< psubdiffcont >>
+rect -90 -147 120 -113
+<< nsubdiffcont >>
+rect -90 913 120 947
+<< poly >>
+rect 0 800 30 826
+rect 0 342 30 400
+rect -170 317 30 342
+rect -170 283 -156 317
+rect -122 283 30 317
+rect -170 258 30 283
+rect 0 200 30 258
+rect 0 -26 30 0
+<< polycont >>
+rect -156 283 -122 317
+<< locali >>
+rect -84 980 -50 1000
+rect -200 947 230 980
+rect -200 913 -160 947
+rect 190 913 230 947
+rect -200 880 230 913
+rect -84 788 -50 880
+rect -84 396 -50 412
+rect 80 788 114 804
+rect -190 317 -120 334
+rect -190 283 -156 317
+rect -122 283 -120 317
+rect -190 266 -120 283
+rect -84 188 -50 204
+rect -84 -80 -50 12
+rect 80 188 114 412
+rect 80 -4 114 12
+rect -200 -113 230 -80
+rect -200 -147 -160 -113
+rect 190 -147 230 -113
+rect -200 -180 230 -147
+<< viali >>
+rect -160 913 -90 947
+rect -90 913 120 947
+rect 120 913 190 947
+rect -160 -147 -90 -113
+rect -90 -147 120 -113
+rect 120 -147 190 -113
+<< metal1 >>
+rect -200 947 230 980
+rect -200 913 -160 947
+rect 190 913 230 947
+rect -200 880 230 913
+rect -200 -113 230 -80
+rect -200 -147 -160 -113
+rect 190 -147 230 -113
+rect -200 -180 230 -147
+<< labels >>
+rlabel locali -180 300 -180 300 0 A
+port 1 nsew
+rlabel locali 97 400 97 400 0 Y
+port 2 nsew
+rlabel viali 0 930 0 930 0 VPWR
+port 3 nsew
+rlabel viali 0 -130 0 -130 0 VGND
+port 4 nsew
+<< end >>

@@ -1,0 +1,37 @@
+* Testbench: CMOS inverter, SKY130 tt corner, 1.8 V
+* Usage:  ngspice -b tb_inverter.spice                 (pre-layout, schematic)
+*         ngspice -b -D POST=1 tb_inverter.spice        (not used; see run_sim.sh)
+.lib "PDK_ROOT_PLACEHOLDER/sky130A/libs.tech/combined/sky130.lib.spice" tt
+.include "DUT_PLACEHOLDER"
+
+.param vdd=1.8
+.param cload=5f
+Vdd VPWR 0 {vdd}
+Vss VGND 0 0
+Vin A 0 PULSE(0 {vdd} 0.2n 20p 20p 1n 2n)
+XDUT A Y VPWR VGND inverter
+Cl Y 0 {cload}
+
+.control
+  set wr_singlescale
+  * ---- DC transfer curve (VTC) ----
+  dc Vin 0 1.8 0.005
+  meas dc vm when v(y)=v(a)
+  let gain = deriv(v(y))
+  meas dc gmax min gain
+  set vm_s = "$&vm"
+  set g_s = "$&gmax"
+  wrdata RESULT_PLACEHOLDER_vtc.txt v(y)
+  * ---- transient: propagation delays ----
+  tran 1p 4.4n
+  meas tran tphl trig v(a) val=0.9 rise=2 targ v(y) val=0.9 fall=2
+  meas tran tplh trig v(a) val=0.9 fall=2 targ v(y) val=0.9 rise=2
+  meas tran tfall trig v(y) val=1.62 fall=2 targ v(y) val=0.18 fall=2
+  meas tran trise trig v(y) val=0.18 rise=2 targ v(y) val=1.62 rise=2
+  meas tran iavg avg i(Vdd) from=2.2n to=4.2n
+  let tpd = (tphl+tplh)/2
+  print tpd
+  echo "RESULT vm=$vm_s gain=$g_s tphl=$&tphl tplh=$&tplh tfall=$&tfall trise=$&trise iavg=$&iavg" > RESULT_PLACEHOLDER_meas.txt
+  wrdata RESULT_PLACEHOLDER_tran.txt v(a) v(y)
+.endc
+.end

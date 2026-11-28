@@ -1,0 +1,6 @@
+* CMOS inverter - reference schematic netlist (SKY130)
+* Wn = 1.0 um, Wp = 2.0 um (Wp/Wn = 2 to roughly balance rise/fall), L = 0.15 um
+.subckt inverter A Y VPWR VGND
+XMN Y A VGND VGND sky130_fd_pr__nfet_01v8 W=1 L=0.15 nf=1
+XMP Y A VPWR VPWR sky130_fd_pr__pfet_01v8 W=2 L=0.15 nf=1
+.ends inverter

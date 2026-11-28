@@ -1,0 +1,1 @@
+RESULT iout=2.0188E-05 rout=622355 vcomp=0.579049 f3db=7.74105E+08 trise=4.82636E-10 tsettle=8.29879E-10

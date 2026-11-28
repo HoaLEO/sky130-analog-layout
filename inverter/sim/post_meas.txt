@@ -1,0 +1,1 @@
+RESULT vm=0.872243 gain=-11.8492 tphl=2.51333E-11 tplh=3.1036E-11 tfall=2.96588E-11 trise=4.86581E-11 iavg=-8.20612E-06

@@ -1,0 +1,11 @@
+* NGSPICE file created from cmirror.ext - technology: sky130A
+
+.subckt cmirror IREF IOUT VGND
+X0 VGND IREF IOUT VGND sky130_fd_pr__nfet_01v8 ad=0.48 pd=2.48 as=0.48 ps=2.48 w=2 l=1
+X1 VGND VGND IREF VGND sky130_fd_pr__nfet_01v8 ad=0.96 pd=4.96 as=0.48 ps=2.48 w=2 l=1
+X2 IREF VGND VGND VGND sky130_fd_pr__nfet_01v8 ad=0.48 pd=2.48 as=0.96 ps=4.96 w=2 l=1
+X3 IOUT IREF VGND VGND sky130_fd_pr__nfet_01v8 ad=0.48 pd=2.48 as=0.48 ps=2.48 w=2 l=1
+X4 IREF IREF VGND VGND sky130_fd_pr__nfet_01v8 ad=0.48 pd=2.48 as=0.48 ps=2.48 w=2 l=1
+X5 VGND IREF IREF VGND sky130_fd_pr__nfet_01v8 ad=0.48 pd=2.48 as=0.48 ps=2.48 w=2 l=1
+.ends
+

@@ -1,0 +1,37 @@
+* Monte-Carlo MISMATCH of the mirror (tt_mm corner): 200 runs, Iout at Vout = 0.9 V
+* Compares the real design (L = 1 um) with a short-channel copy (L = 0.15 um, W = 0.6 um: same W/L, 44x smaller area)
+* Run:  sed "s#PDK_ROOT_PLACEHOLDER#$PDK_ROOT#" tb_cmirror_mc.spice > _mc.spice && ngspice -b _mc.spice
+.lib "PDK_ROOT_PLACEHOLDER/sky130A/libs.tech/combined/sky130.lib.spice" tt_mm
+Vdd VDD 0 1.8
+Iref1 VDD IREF1 20u
+Vout1 IOUT1 0 0.9
+XA1 IREF1 IREF1 0 0 sky130_fd_pr__nfet_01v8 W=4 L=1 nf=2
+XB1 IOUT1 IREF1 0 0 sky130_fd_pr__nfet_01v8 W=4 L=1 nf=2
+Iref2 VDD IREF2 20u
+Vout2 IOUT2 0 0.9
+XA2 IREF2 IREF2 0 0 sky130_fd_pr__nfet_01v8 W=0.6 L=0.15 nf=1
+XB2 IOUT2 IREF2 0 0 sky130_fd_pr__nfet_01v8 W=0.6 L=0.15 nf=1
+.control
+  let n = 200
+  let i1 = vector(n)
+  let i2 = vector(n)
+  let k = 0
+  setseed 7
+  while k < n
+    reset
+    op
+    let i1[k] = -i(Vout1)
+    let i2[k] = -i(Vout2)
+    let k = k + 1
+  end
+  let m1 = mean(i1)
+  let m2 = mean(i2)
+  let s1 = sqrt(mean((i1-m1)^2))
+  let s2 = sqrt(mean((i2-m2)^2))
+  let r1 = 100*s1/m1
+  let r2 = 100*s2/m2
+  echo "MC L=1um   : mean=$&m1 sigma=$&s1 sigma%=$&r1"
+  echo "MC L=0.15um: mean=$&m2 sigma=$&s2 sigma%=$&r2"
+  echo "MCRESULT r1=$&r1 r2=$&r2" > mc_result.txt
+.endc
+.end

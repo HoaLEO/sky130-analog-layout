@@ -1,0 +1,26 @@
+* 5-transistor OTA (SKY130): NMOS differential pair, PMOS current-mirror load, NMOS tail.
+* Final sizes (all L = 1 um, 2 fingers each):
+*   M1/M2 input pair   W = 10 um (2 x 5)  -> lower VGS, so the tail node sits higher (M5 stays saturated)
+*   M3/M4 PMOS load    W =  4 um (2 x 2)
+*   M5 tail            W = 12 um (2 x 6)  -> lower VDSsat
+*      VPWR ---+-------------+
+*         M3 |-+--+   +----|-| M4      (PMOS mirror, M3 diode-connected)
+*              n1-+   |      +---- VOUT
+*  VINP --| M1 |             | M2 |-- VINN
+*              +----- tail --+
+*            VBIAS --| M5
+*                     VGND
+.subckt ota5t VINP VINN VOUT VBIAS VPWR VGND
+XM1 n1   VINP tail VGND sky130_fd_pr__nfet_01v8 W=10 L=1 nf=2
+XM2 VOUT VINN tail VGND sky130_fd_pr__nfet_01v8 W=10 L=1 nf=2
+XM3 n1   n1   VPWR VPWR sky130_fd_pr__pfet_01v8 W=4 L=1 nf=2
+XM4 VOUT n1   VPWR VPWR sky130_fd_pr__pfet_01v8 W=4 L=1 nf=2
+XM5 tail VBIAS VGND VGND sky130_fd_pr__nfet_01v8 W=12 L=1 nf=2
+* dummy fingers at the row ends (always off: gate tied to their own source)
+XDP1 n1 tail tail VGND sky130_fd_pr__nfet_01v8 W=5 L=1 nf=1
+XDP2 n1 tail tail VGND sky130_fd_pr__nfet_01v8 W=5 L=1 nf=1
+XDL1 n1 VPWR VPWR VPWR sky130_fd_pr__pfet_01v8 W=2 L=1 nf=1
+XDL2 n1 VPWR VPWR VPWR sky130_fd_pr__pfet_01v8 W=2 L=1 nf=1
+XDT1 VGND VGND VGND VGND sky130_fd_pr__nfet_01v8 W=6 L=1 nf=1
+XDT2 VGND VGND VGND VGND sky130_fd_pr__nfet_01v8 W=6 L=1 nf=1
+.ends ota5t

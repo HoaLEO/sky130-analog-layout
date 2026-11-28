@@ -1,0 +1,5 @@
+**/layout/ext/
+**/sim/_tb_*.spice
+**/sim/*.log
+*.lyrdb
+__pycache__/

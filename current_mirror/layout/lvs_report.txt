@@ -1,0 +1,23 @@
+Class cmirror:  Merged 3 devices.
+Class cmirror:  Merged 1 devices.
+
+Subcircuit summary:
+Circuit 1: cmirror                         |Circuit 2: cmirror                         
+-------------------------------------------|-------------------------------------------
+sky130_fd_pr__nfet_01v8 (3)                |sky130_fd_pr__nfet_01v8 (3)                
+Number of devices: 3                       |Number of devices: 3                       
+Number of nets: 3                          |Number of nets: 3                          
+---------------------------------------------------------------------------------------
+Circuits match uniquely.
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: cmirror                         |Circuit 2: cmirror                         
+-------------------------------------------|-------------------------------------------
+IOUT                                       |IOUT                                       
+IREF                                       |IREF                                       
+VGND                                       |VGND                                       
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes cmirror and cmirror are equivalent.
+Circuits match uniquely.

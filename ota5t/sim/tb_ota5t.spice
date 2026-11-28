@@ -1,0 +1,69 @@
+* Testbench: 5T OTA, SKY130 tt, VDD = 1.8 V, Ibias = 20 uA, CL = 200 fF, Vcm = 0.9 V
+* Three copies of the DUT share one bias diode:
+*   XDUT : open loop, differential AC  -> A0, GBW, phase margin
+*   XCM  : open loop, common-mode AC   -> Acm -> CMRR
+*   XBUF : unity-gain buffer, transient steps -> slew rate, settling
+.lib "PDK_ROOT_PLACEHOLDER/sky130A/libs.tech/combined/sky130.lib.spice" tt
+.include "DUT_PLACEHOLDER"
+.param vcm=0.9
+Vdd VPWR 0 1.8
+Ib VPWR VBIAS 60u
+* bias diode = 3 x M5 size, carrying 3 x 20 uA -> each DUT tail gets 20 uA
+XMB VBIAS VBIAS 0 0 sky130_fd_pr__nfet_01v8 W=36 L=1 nf=6
+
+* --- differential open loop: DC feedback through a huge L, AC loop open ---
+Vp VINP 0 DC {vcm} AC 1
+Lfb VOUT VINN 1G
+Cfb VINN 0 1G
+XDUT VINP VINN VOUT VBIAS VPWR 0 ota5t
+CL VOUT 0 200f
+
+* --- common mode: same AC on both inputs ---
+Vpc VINPC 0 DC {vcm} AC 1
+Lfc VOUTC FBC 1G
+Vnc VINNC FBC DC 0 AC 1
+XCM VINPC VINNC VOUTC VBIAS VPWR 0 ota5t
+CLC VOUTC 0 200f
+
+* --- unity-gain buffer ---
+Vb VINPB 0 PULSE(0.7 1.1 2n 10p 10p 8n 16n)
+XBUF VINPB VOUTB VOUTB VBIAS VPWR 0 ota5t
+CLB VOUTB 0 200f
+
+.control
+  set wr_singlescale
+  op
+  let itail = @m.xdut.xm5.msky130_fd_pr__nfet_01v8[id]
+  let vdsat5 = @m.xdut.xm5.msky130_fd_pr__nfet_01v8[vdsat]
+  print v(vout) v(xdut.tail) vdsat5 itail
+  set s_tail = "$&v(xdut.tail)"
+  ac dec 50 1 10G
+  let gdb = vdb(vout)
+  let ph  = 180/pi*cph(v(vout))
+  let acm = vdb(voutc)
+  meas ac a0 find gdb at=10
+  meas ac acm0 find acm at=10
+  meas ac gbw when gdb=0
+  meas ac phg find ph when gdb=0
+  let pm = 180 + phg
+  let cmrr = a0 - acm0
+  set s_a0 = "$&a0"
+  set s_gbw = "$&gbw"
+  set s_pm = "$&pm"
+  set s_cmrr = "$&cmrr"
+  wrdata RESULT_PLACEHOLDER_ac.txt gdb ph
+  tran 5p 16n
+  meas tran tr20 when v(voutb)=0.78 rise=1
+  meas tran tr80 when v(voutb)=1.02 rise=1
+  let sr = 0.24/(tr80-tr20)/1e6
+  * settling: time until the output is within 1 % of the step (4 mV) of its own final value
+  * (final value is ~9 mV below 1.1 V because of the finite loop gain: error = Vout/(1+A0))
+  meas tran vfin find v(voutb) at=9.9n
+  let vth = vfin - 0.004
+  meas tran tset trig at=2n targ v(voutb) val=$&vth rise=1
+  set s_sr = "$&sr"
+  set s_ts = "$&tset"
+  echo "RESULT a0=$s_a0 gbw=$s_gbw pm=$s_pm cmrr=$s_cmrr sr=$s_sr tset=$s_ts vtail=$s_tail" > RESULT_PLACEHOLDER_meas.txt
+  wrdata RESULT_PLACEHOLDER_tran.txt v(vinpb) v(voutb)
+.endc
+.end

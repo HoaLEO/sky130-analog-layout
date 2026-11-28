@@ -1,0 +1,21 @@
+* NGSPICE file created from ota5t.ext - technology: sky130A
+
+.subckt ota5t VINP VINN VOUT VBIAS VPWR VGND
+X0 VGND VBIAS tail VGND sky130_fd_pr__nfet_01v8 ad=1.44 pd=6.48 as=1.44 ps=6.48 w=6 l=1
+X1 VPWR n1 VOUT VPWR sky130_fd_pr__pfet_01v8 ad=0.48 pd=2.48 as=0.48 ps=2.48 w=2 l=1
+X2 n1 VPWR VPWR VPWR sky130_fd_pr__pfet_01v8 ad=0.48 pd=2.48 as=0.96 ps=4.96 w=2 l=1
+X3 tail VINN VOUT VGND sky130_fd_pr__nfet_01v8 ad=1.2 pd=5.48 as=1.2 ps=5.48 w=5 l=1
+X4 n1 tail tail VGND sky130_fd_pr__nfet_01v8 ad=1.2 pd=5.48 as=2.4 ps=10.96 w=5 l=1
+X5 tail VBIAS VGND VGND sky130_fd_pr__nfet_01v8 ad=1.44 pd=6.48 as=1.44 ps=6.48 w=6 l=1
+X6 n1 n1 VPWR VPWR sky130_fd_pr__pfet_01v8 ad=0.48 pd=2.48 as=0.48 ps=2.48 w=2 l=1
+X7 VPWR VPWR n1 VPWR sky130_fd_pr__pfet_01v8 ad=0.96 pd=4.96 as=0.48 ps=2.48 w=2 l=1
+X8 n1 VINP tail VGND sky130_fd_pr__nfet_01v8 ad=1.2 pd=5.48 as=1.2 ps=5.48 w=5 l=1
+X9 tail tail n1 VGND sky130_fd_pr__nfet_01v8 ad=2.4 pd=10.96 as=1.2 ps=5.48 w=5 l=1
+X10 VGND VGND VGND VGND sky130_fd_pr__nfet_01v8 ad=1.44 pd=6.48 as=11.52 ps=51.84 w=6 l=1
+X11 VGND VGND VGND VGND sky130_fd_pr__nfet_01v8 ad=2.88 pd=12.96 as=0 ps=0 w=6 l=1
+X12 VPWR n1 n1 VPWR sky130_fd_pr__pfet_01v8 ad=0.48 pd=2.48 as=0.48 ps=2.48 w=2 l=1
+X13 VOUT n1 VPWR VPWR sky130_fd_pr__pfet_01v8 ad=0.48 pd=2.48 as=0.48 ps=2.48 w=2 l=1
+X14 tail VINP n1 VGND sky130_fd_pr__nfet_01v8 ad=1.2 pd=5.48 as=1.2 ps=5.48 w=5 l=1
+X15 VOUT VINN tail VGND sky130_fd_pr__nfet_01v8 ad=1.2 pd=5.48 as=1.2 ps=5.48 w=5 l=1
+.ends
+

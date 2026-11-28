@@ -1,0 +1,40 @@
+* Testbench: NMOS current mirror, Iref = 20 uA, SKY130 tt, 1.8 V
+* 1) DC: sweep output voltage -> Iout, output resistance, compliance
+* 2) AC: small-signal current gain Iout/Iref -> bandwidth (parasitics matter here!)
+* 3) TRAN: Iref step 10 -> 20 uA -> Iout rise/settling time
+.lib "PDK_ROOT_PLACEHOLDER/sky130A/libs.tech/combined/sky130.lib.spice" tt
+.include "DUT_PLACEHOLDER"
+Vdd VDD 0 1.8
+Iref VDD IREF DC 20u AC 1 PULSE(10u 20u 1n 50p 50p 5n 10n)
+Vout IOUT 0 0.9
+XDUT IREF IOUT 0 cmirror
+.control
+  set wr_singlescale
+  dc Vout 0 1.8 0.005
+  let iout = -i(Vout)
+  meas dc iout_09 find iout at=0.9
+  meas dc i_a find iout at=0.6
+  meas dc i_b find iout at=1.2
+  meas dc vcomp when iout=19.6u
+  let rout = 0.6/(i_b - i_a)
+  set s_i = "$&iout_09"
+  set s_r = "$&rout"
+  set s_v = "$&vcomp"
+  wrdata RESULT_PLACEHOLDER_dc.txt iout
+  ac dec 50 1k 100G
+  let gdb = db(abs(i(Vout)))
+  meas ac g0 find gdb at=1k
+  let g3 = g0 - 3
+  meas ac f3db when gdb=g3
+  set s_f = "$&f3db"
+  wrdata RESULT_PLACEHOLDER_ac.txt gdb
+  tran 2p 4n
+  let it = -i(Vout)
+  meas tran trise trig it val=11u rise=1 targ it val=19u rise=1
+  meas tran tsettle trig at=1n targ it val=19.8u rise=1
+  set s_t = "$&trise"
+  set s_s = "$&tsettle"
+  echo "RESULT iout=$s_i rout=$s_r vcomp=$s_v f3db=$s_f trise=$s_t tsettle=$s_s" > RESULT_PLACEHOLDER_meas.txt
+  wrdata RESULT_PLACEHOLDER_tran.txt it
+.endc
+.end

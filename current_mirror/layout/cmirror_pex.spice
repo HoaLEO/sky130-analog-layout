@@ -1,0 +1,25 @@
+* NGSPICE file created from cmirror.ext - technology: sky130A
+
+.subckt cmirror IREF IOUT VGND
+X0 VGND IREF.t4 IOUT VGND sky130_fd_pr__nfet_01v8 ad=0.48 pd=2.48 as=0.48 ps=2.48 w=2 l=1
+X1 VGND VGND IREF VGND sky130_fd_pr__nfet_01v8 ad=0.96 pd=4.96 as=0.48 ps=2.48 w=2 l=1
+X2 IREF.t1 VGND VGND VGND sky130_fd_pr__nfet_01v8 ad=0.48 pd=2.48 as=0.96 ps=4.96 w=2 l=1
+X3 IOUT IREF.t3 VGND VGND sky130_fd_pr__nfet_01v8 ad=0.48 pd=2.48 as=0.48 ps=2.48 w=2 l=1
+X4 IREF IREF.t2 VGND VGND sky130_fd_pr__nfet_01v8 ad=0.48 pd=2.48 as=0.48 ps=2.48 w=2 l=1
+X5 VGND IREF.t0 IREF.t1 VGND sky130_fd_pr__nfet_01v8 ad=0.48 pd=2.48 as=0.48 ps=2.48 w=2 l=1
+R0 IREF.t1 IREF.t0 219.481
+R1 IREF.t0 IREF.t3 134.96
+R2 IREF IREF.t1 75.1829
+R3 IREF.t4 IREF.t2 284.392
+R4 IREF.t4 IREF.t3 220.538
+R5 IREF.t2 IREF.t3 796.299
+C0 IREF IOUT 0.96025f
+C1 IOUT VGND 0.92649f
+C2 IREF VGND 0.85292f
+C3 IREF.t4 VGND 0.40157f
+C4 IREF.t2 VGND 0.42094f
+C5 IREF.t3 VGND 0.50274f
+C6 IREF.t0 VGND 0.44488f
+C7 IREF.t1 VGND 0.22982f
+.ends
+

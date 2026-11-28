@@ -1,0 +1,27 @@
+Class ota5t:  Merged 8 devices.
+Class ota5t:  Merged 3 devices.
+
+Subcircuit summary:
+Circuit 1: ota5t                           |Circuit 2: ota5t                           
+-------------------------------------------|-------------------------------------------
+sky130_fd_pr__nfet_01v8 (5)                |sky130_fd_pr__nfet_01v8 (5)                
+sky130_fd_pr__pfet_01v8 (3)                |sky130_fd_pr__pfet_01v8 (3)                
+Number of devices: 8                       |Number of devices: 8                       
+Number of nets: 8                          |Number of nets: 8                          
+---------------------------------------------------------------------------------------
+Circuits match uniquely.
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: ota5t                           |Circuit 2: ota5t                           
+-------------------------------------------|-------------------------------------------
+VOUT                                       |VOUT                                       
+VPWR                                       |VPWR                                       
+VINP                                       |VINP                                       
+VINN                                       |VINN                                       
+VBIAS                                      |VBIAS                                      
+VGND                                       |VGND                                       
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes ota5t and ota5t are equivalent.
+Circuits match uniquely.

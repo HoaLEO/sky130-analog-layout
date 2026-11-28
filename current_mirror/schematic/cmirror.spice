@@ -1,0 +1,12 @@
+* NMOS 1:1 current mirror (SKY130)
+* Long L (1 um) for better matching and higher output resistance.
+* Each transistor = 2 fingers of W=2 um, interdigitated in layout:  D A B B A D
+.subckt cmirror IREF IOUT VGND
+* XMA = reference (diode-connected), XMB = output
+XMA IREF IREF VGND VGND sky130_fd_pr__nfet_01v8 W=4 L=1 nf=2
+XMB IOUT IREF VGND VGND sky130_fd_pr__nfet_01v8 W=4 L=1 nf=2
+* dummy fingers at both row ends (gate = source = VGND, always off).
+* In the layout they share diffusion with the IREF drain, so their drain is IREF.
+XD1 IREF VGND VGND VGND sky130_fd_pr__nfet_01v8 W=2 L=1 nf=1
+XD2 IREF VGND VGND VGND sky130_fd_pr__nfet_01v8 W=2 L=1 nf=1
+.ends cmirror
